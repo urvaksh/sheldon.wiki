@@ -35,12 +35,12 @@ When looking for a Comparator to compare Objects, the following precedence is us
 1. If the @AuditableList annotation has the property comparatorFields()   
   Then : Create a DynamicComparator with those fields.   
 2. If @AuditableList has a comparator()   
-  Then : Use that comparator.
+  Then : Use that comparator.   
 3. If @AuditField has comparatorFields()   
-  Then : Create a DynamicComparator with those fields
+  Then : Create a DynamicComparator with those fields   
 4. If @Auditable has a comparator()   
-  Then : Use that comparator.
-5. Create a new DynamicComparator with all the fields marked with @AuditField
+  Then : Use that comparator.   
+5. Create a new DynamicComparator with all the fields marked with @AuditField   
 
 The reason that @AuditableList is given priority over @Auditable is to allow different owning entity, to define different comparators for the same child entity.
 ```Java
