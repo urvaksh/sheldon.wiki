@@ -29,18 +29,62 @@ public class MyEntityComparator implements Comparator<Parent> {
 	}
 }
 ```
+## Built in Comparators
+There are 2 simple built-in generic comparators to for common situations:
+###  ComparableComparator
+If the classes being compared implement {@link Comparable}, and for the purpose of dirty checking, if the compareTo method checks all the identity fields, then simply use this Comaprator.
+```Java
+@Auditable(name="My Class")
+public class MyClassWithNaturalOrder implements Comparable<MyClassWithNaturalOrder> {
+
+	//natural ordered by this feild
+	private Long id = 0L;
+
+	private String secondaryIdentifier = "";
+
+	@AuditField(fieldName="Data")
+	private String data;
+
+	public int compareTo(MyClassWithNaturalOrder o) {
+		return this.id.compareTo(o.id);
+	}
+
+	//Equals and hashCode ommitted, but assume they are on id as well
+
+}
+```
+For such a class
+```Java
+@Auditable(name="Client")
+public class Client{
+
+	//Objects are Compared by id, wich is their natural order
+	@AuditableList(comparator=ComparableComparator.class)
+	List<MyClassWithNaturalOrder> primaryList;
+
+	//You can always change the order by specifying another Comparator or creating a Dynamic Comparator using @AuditComparator
+	@AuditableList(comparatorFields=@AuditComparator("secondaryIdentifier"))
+	List<MyClassWithNaturalOrder> secondaryList;
+}
+```
+###  EqualsComparator
+When two Objects need to be compared directly (not two lists containing objects), the easiest way is simply to use the equals method. The  EqualsComparator does just that.   
+Note : NEVER use this Comparator on a List, it's only use is on component fields and even in that case it's the default so there is no reason you would ever have to explicitly declare it (hence no code samples as well).
 
 ## Comparator Precedence
 When looking for a Comparator to compare Objects, the following precedence is used
 1. If the @AuditableList annotation has the property comparatorFields()   
   Then : Create a DynamicComparator with those fields.   
 2. If @AuditableList has a comparator()   
-  Then : Use that comparator.   
+  Then : Use that comparator.
 3. If @AuditField has comparatorFields()   
-  Then : Create a DynamicComparator with those fields   
+  Then : Create a DynamicComparator with those fields
 4. If @Auditable has a comparator()   
-  Then : Use that comparator.   
-5. Create a new DynamicComparator with all the fields marked with @AuditField   
+  Then : Use that comparator.
+5. If two objects are being compared (not Lists)
+	Then : Compare using the equals() method
+6. If two Lists are being compared
+	Then : Create a new DynamicComparator with all the fields marked with @AuditField
 
 The reason that @AuditableList is given priority over @Auditable is to allow different owning entity, to define different comparators for the same child entity.
 ```Java
