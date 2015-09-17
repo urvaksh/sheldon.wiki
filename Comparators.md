@@ -32,7 +32,7 @@ public class MyEntityComparator implements Comparator<Parent> {
 ## Built in Comparators
 There are 2 simple built-in generic comparators to for common situations:
 ###  ComparableComparator
-If the classes being compared implement {@link Comparable}, and for the purpose of dirty checking, if the compareTo method checks all the identity fields, then simply use this Comaprator.
+If the classes being compared implement Comparable, and for the purpose of dirty checking, if the compareTo method checks all the identity fields, then simply use this Comaprator.
 ```Java
 @Auditable(name="My Class")
 public class MyClassWithNaturalOrder implements Comparable<MyClassWithNaturalOrder> {

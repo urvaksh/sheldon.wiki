@@ -12,7 +12,7 @@ public class MissyCooper {
 	private DnaSequence dnaSeq;
 
     	//This field is dirty checked automatically
-	@AuditField(fieldName = "Last Name", groups = "matrimony")
+	@AuditField(fieldName = "Last Name", groups = {"matrimony","standard"})
 	private String lastName;
 
 	//Unlikely to change hence not Audited
